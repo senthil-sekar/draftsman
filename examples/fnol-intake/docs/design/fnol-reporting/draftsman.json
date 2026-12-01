@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "slug": "fnol-reporting",
+  "title": "FNOL Reporting",
+  "mode": "evolve",
+  "baseline": {
+    "slug": "fnol-intake",
+    "source": "session",
+    "profile": {
+      "scores": { "D1": 1, "D2": 1, "D3": 2, "D4": 2, "D5": 2, "D6": 1, "D7": 2, "D8": 2 },
+      "total": 13,
+      "tier": "T2"
+    },
+    "spent": 8
+  },
+  "domain": "insurance",
+  "phase": "reviewed",
+  "phases": ["intake", "clarify", "requirements-locked", "options", "decided", "designed", "reviewed"],
+  "profile": {
+    "scores": { "D1": 1, "D2": 1, "D3": 2, "D4": 2, "D5": 2, "D6": 1, "D7": 2, "D8": 2 },
+    "total": 13,
+    "tier": "T2",
+    "spikes": []
+  },
+  "budget": { "limit": 10, "spent": 10, "overrides": [] },
+  "decisions": [
+    { "id": "ADR-0001", "decisionPoint": "DP-15", "choice": "Nightly reporting snapshot tables in the existing Azure SQL database", "cost": 0, "chosenBy": "accepted-recommendation", "status": "Accepted" },
+    { "id": "ADR-0002", "decisionPoint": "DP-15", "choice": "Power BI Pro (existing Microsoft 365 E5 licenses) through a standard on-premises data gateway", "cost": 2, "chosenBy": "accepted-recommendation", "status": "Accepted" }
+  ],
+  "openQuestions": ["Q-1"],
+  "assumptions": ["A-1", "A-2"],
+  "updatedAt": "2026-12-01T15:00:00Z"
+}

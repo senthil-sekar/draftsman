@@ -102,7 +102,10 @@ See [docs/adapters.md](docs/adapters.md) for what changes outside Claude Code.
 
 ## Example
 
-[`examples/fnol-intake`](examples/fnol-intake) is a complete session for an auto insurance first-notice-of-loss service. It scored **T2 Standard**, turned down microservices because their unlock condition wasn't met, and finished at **8 of 10** budget points with a **RIGHT-SIZED** verdict.
+[`examples/fnol-intake`](examples/fnol-intake) holds two complete sessions for an auto insurer:
+
+- **`fnol-intake`** designs a first-notice-of-loss service. It scored **T2 Standard**, turned down microservices because their unlock condition wasn't met, applied the insurance domain pack, and finished at **8 of 10** budget points with a **RIGHT-SIZED** verdict.
+- **`fnol-reporting`** adds reporting to it with `/draftsman:evolve`. It starts from the existing 8 points, walks the analytics ladder from the bottom, picks Power BI on licenses the company already has over a new warehouse, cites only Microsoft Learn, and fits the remaining 2 points exactly.
 
 ## What's inside
 

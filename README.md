@@ -2,6 +2,8 @@
 
 **Guided, right-sized system design for AI coding agents.**
 
+![Draftsman overview: a rough idea flows through start, clarify, options, decide, doc, and review. A Scale Profile sets the tier and complexity budget, the example spends 8 of 10 points with microservices rejected, and the review verdict is right-sized. On a one-line brief, the bare model over-built in 3 of 3 eval runs; with Draftsman, 0 of 3.](docs/images/draftsman-overview.svg)
+
 Draftsman is a plugin for AI IDEs (Claude Code, Cursor, GitHub Copilot, and others) that turns a rough idea into a right-sized system design. It asks drill-down questions, recommends stacks and patterns with explained trade-offs, lets you decide, and produces requirements, ADRs, design docs, and diagrams. The result is neither over-engineered nor under-engineered.
 
 ## Why

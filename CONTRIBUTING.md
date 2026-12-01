@@ -17,6 +17,8 @@ claude plugin validate . --strict   # if you have Claude Code installed
 npm run eval:quick                  # if you changed a skill, agent, rule, or reference
 ```
 
+CI (`.github/workflows/ci.yml`) runs `npm run validate`, the adapter build, and `claude plugin validate . --strict` on every pull request. It doesn't run evals, which need an API key and cost money.
+
 Then try your change with `claude --plugin-dir .` on a real idea, and describe what you tested in the PR. If your change affects sizing, run the full `npm run eval` and include the scores.
 
 ## Adding a domain pack

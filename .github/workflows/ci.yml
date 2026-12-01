@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Structural checks (skills, agents, cross-references, eval cases)
+        run: npm run validate
+
+      - name: Build Cursor, Copilot, and generic adapters
+        run: npm run build:adapters
+
+      - name: No Claude Code paths left in adapters
+        run: |
+          if grep -rl 'CLAUDE_PLUGIN_ROOT' dist; then
+            echo "::error::Adapter output still contains \${CLAUDE_PLUGIN_ROOT}; extend port() in scripts/build-adapters.mjs"
+            exit 1
+          fi
+
+  plugin-manifest:
+    name: Claude Code plugin validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pinned so a CLI release can't change the result unannounced; bump deliberately.
+      - name: Validate plugin and marketplace manifests
+        run: npx --yes @anthropic-ai/claude-code@2.1.333 plugin validate . --strict

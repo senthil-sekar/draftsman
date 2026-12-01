@@ -1,6 +1,6 @@
 # FNOL Intake Service: Design
 
-Profile: T2 Standard · Budget used 8 / 10 · Decisions: ADR-0001 … ADR-0006
+Profile: T2 Standard · Budget used 8 / 10 · Decisions: ADR-0001 … ADR-0006 · Domain: insurance
 
 ## 1. Summary
 A .NET 8 modular monolith on Azure Container Apps accepts loss reports through API Management. It verifies coverage through an anti-corruption layer over the on-premises policy system, stores claims in Azure SQL and photos in Blob Storage, and publishes `ClaimSubmitted` through a transactional outbox to Service Bus for fraud scoring and notifications.
@@ -71,7 +71,7 @@ sequenceDiagram
 The API issues a short-lived, write-only SAS URL per photo. The client uploads directly to Blob Storage, and the API records the blob reference.
 
 ## 6. Data model
-`Claim` (claim number, policy number, loss date, location, status) · `Party` · `Vehicle` · `Photo` (blob URI) · `OutboxMessage`. The Intake module owns all of them; PolicyGateway stores nothing.
+`Claim` (claim number, policy number, loss date, location, status, legal hold flag) · `ClaimEvent` (claim number, event, timestamp: submitted, verified, handed off) · `Party` (injury details classified as the most sensitive tier) · `Vehicle` · `Photo` (blob URI) · `OutboxMessage`. The Intake module owns all of them; PolicyGateway stores nothing. The policy admin system remains the system of record for policies.
 
 ## 7. Non-functional mechanisms
 | NFR | Mechanism | Where |
@@ -99,6 +99,15 @@ The API issues a short-lived, write-only SAS URL per photo. The client uploads d
 | Versioned contracts; timeouts on outbound calls | `/v1` routes; 800 ms policy timeout |
 | ACL for legacy; dead-letter handling; contract tests | PolicyGateway; dead-letter alerts; Pact tests with fraud scoring |
 | Dev and prod environments, gated prod deploys | GitHub environments with approval |
+| *Insurance:* audit trail of NPI access | See NFR-4: APIM and SQL audit logs |
+| *Insurance:* security event detection fast enough for regulator notification | Defender for Cloud (already licensed) and Application Insights alerts route to on-call; the incident runbook includes the 72-hour regulator-notification step |
+| *Insurance:* third-party providers that receive NPI | Fraud scoring and notification services added to the security program's provider inventory, with the fields each receives |
+| *Insurance:* retention and legal hold | 7-year lifecycle (NFR-6); the `Claim` legal hold flag suspends deletion |
+| *Insurance:* timestamped claim lifecycle events | `ClaimEvent` history (submitted, verified, handed off) |
+| *Insurance:* referral path to fraud review | FR-5: every claim goes to fraud scoring |
+| *Insurance:* medical and injury details as the most sensitive tier | `Party` injury fields classified highest; excluded from notifications and logs |
+| *Insurance:* effective-dated policy data | Coverage is checked against the policy as of the loss date, from the policy admin system of record (FR-2) |
+| *Insurance, not applicable* | No claim payments (OFAC, authority limits), no consumer reports or rating, no AI in this service: fraud scoring is an external service with its own floor |
 
 ## 9. Deployment
 Single region (East US 2) with availability zones. Environments: dev and prod. Bicep modules per resource group; GitHub Actions builds, tests, and deploys, with a manual approval gate for prod.

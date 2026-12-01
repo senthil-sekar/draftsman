@@ -2,6 +2,8 @@
 
 **Guided, right-sized system design for AI coding agents.**
 
+![Draftsman overview: a rough idea flows through start, clarify, options, decide, doc, and review. A Scale Profile sets the tier and complexity budget, the example spends 8 of 10 points with microservices rejected, and the review verdict is right-sized. On a one-line brief, the bare model over-built in 3 of 3 eval runs; with Draftsman, 0 of 3.](docs/images/draftsman-overview.svg)
+
 Draftsman is a plugin for AI IDEs (Claude Code, Cursor, GitHub Copilot, and others) that turns a rough idea into a right-sized system design. It asks drill-down questions, recommends stacks and patterns with explained trade-offs, lets you decide, and produces requirements, ADRs, design docs, and diagrams. The result is neither over-engineered nor under-engineered.
 
 ## Why
@@ -102,7 +104,10 @@ See [docs/adapters.md](docs/adapters.md) for what changes outside Claude Code.
 
 ## Example
 
-[`examples/fnol-intake`](examples/fnol-intake) is a complete session for an auto insurance first-notice-of-loss service. It scored **T2 Standard**, turned down microservices because their unlock condition wasn't met, and finished at **8 of 10** budget points with a **RIGHT-SIZED** verdict.
+[`examples/fnol-intake`](examples/fnol-intake) holds two complete sessions for an auto insurer:
+
+- **`fnol-intake`** designs a first-notice-of-loss service. It scored **T2 Standard**, turned down microservices because their unlock condition wasn't met, applied the insurance domain pack, and finished at **8 of 10** budget points with a **RIGHT-SIZED** verdict.
+- **`fnol-reporting`** adds reporting to it with `/draftsman:evolve`. It starts from the existing 8 points, walks the analytics ladder from the bottom, picks Power BI on licenses the company already has over a new warehouse, cites only Microsoft Learn, and fits the remaining 2 points exactly.
 
 ## What's inside
 

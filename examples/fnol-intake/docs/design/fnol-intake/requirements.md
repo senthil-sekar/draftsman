@@ -39,8 +39,12 @@ Policyholders and agents report auto accidents by phone today, which takes 20+ m
 
 ## 6. Existing context
 - **Current stack and skills:** .NET 8, Bicep, GitHub Actions (found by survey, confirmed)
+- **Language / runtime preference:** .NET 8 (found in repo; C-2)
+- **Cloud / hosting preference:** Azure (user-stated; C-1)
+- **Tools the organization already licenses:** Microsoft 365 E5 (Entra ID, Power BI Pro), Microsoft Defender for Cloud
 - **Systems to integrate with:** policy admin (SOAP), fraud scoring (REST, async-friendly), notification service (REST), document management (future)
 - **System map:** none
+- **Domain:** insurance (domain pack loaded in round 2)
 
 ## 7. Scale Profile
 ```

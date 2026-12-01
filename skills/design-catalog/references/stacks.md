@@ -43,7 +43,7 @@ Licenses change. Check the dated notes at the end of this file, and confirm anyt
 |---|---|---|---|---|---|---|---|
 | Simple queue | SQS | Storage Queues | Cloud Tasks | RabbitMQ | CloudAMQP | 2 | Background jobs, load leveling |
 | Enterprise broker | SNS + SQS, Amazon MQ | Service Bus | Pub/Sub | RabbitMQ, NATS, Apache ActiveMQ | IBM MQ, Solace PubSub+, TIBCO EMS | 2 | Commands, pub/sub, sessions, dead-lettering |
-| Event streaming | Kinesis, MSK | Event Hubs | Pub/Sub, Managed Service for Apache Kafka | Apache Kafka, Apache Pulsar | Confluent, Redpanda (BSL), StreamNative | 4 | High-volume events, replay, many consumers |
+| Event streaming | Kinesis, MSK | Event Hubs | Pub/Sub, Managed Service for Apache Kafka | Apache Kafka, Apache Pulsar | Confluent, Redpanda (BSL; free tier capped at 50 cores), StreamNative | 4 | High-volume events, replay, many consumers |
 | Event routing | EventBridge | Event Grid | Eventarc | Knative Eventing | — | 1 | Reacting to platform and SaaS events |
 
 ## Identity and secrets (DP-5)
@@ -123,16 +123,16 @@ All open source.
 |---|---|---|---|
 | Go | net/http, Echo, Chi | native SDKs, Watermill | go test |
 | Java / Kotlin | Spring Boot, Quarkus, Ktor | Spring Cloud Stream | JUnit, Testcontainers |
-| .NET | ASP.NET Core (minimal APIs or controllers), .NET Aspire for local orchestration | Wolverine, cloud SDKs (MassTransit v9+ is commercially licensed) | xUnit, Testcontainers |
+| .NET | ASP.NET Core (minimal APIs or controllers), .NET Aspire for local orchestration | Wolverine, cloud SDKs (MassTransit v9+ is commercially licensed; v8 support ends 2026-12-31) | xUnit, Testcontainers |
 | Node/TS | NestJS, Fastify, Express, Hono | BullMQ, native SDKs | Vitest, Jest |
 | PHP | Laravel, Symfony | Laravel queues, native SDKs | PHPUnit, Pest |
 | Python | FastAPI, Django, Flask | Celery, native SDKs | pytest |
 | Ruby | Rails, Sinatra | Sidekiq, native SDKs | RSpec, Minitest |
 | Rust | Axum, Actix-web | native SDKs | cargo test |
 
-## Licensing notes (verified 2026-10-14)
+## Licensing notes (verified 2026-12-01)
 
-Recent changes that make an older "open source" label wrong. Each was confirmed on the vendor's or the OSI's own site.
+Recent changes that make an older "open source" label wrong, or that put a date on a product's future. Each was confirmed on the vendor's or the OSI's own site. Re-verify these at least quarterly (first verified 2026-10-14).
 
 | Product | Status | Source |
 |---|---|---|
@@ -141,9 +141,9 @@ Recent changes that make an older "open source" label wrong. Each was confirmed 
 | Elasticsearch, Kibana | AGPLv3 added as a source-code option in 2024; distributed binaries remain under the Elastic License. OpenSearch is Apache 2.0. | [Elastic](https://www.elastic.co/blog/elasticsearch-is-open-source-again), [Elastic FAQ](https://www.elastic.co/pricing/faq/licensing) |
 | MongoDB Community Server | SSPL since October 2018; not OSI-approved. | [MongoDB](https://www.mongodb.com/legal/licensing/server-side-public-license/faq) |
 | ScyllaDB | Source-available since 2025.1; 6.2 and earlier remain AGPL. | [ScyllaDB](https://www.scylladb.com/source-available-faq/) |
-| Redpanda | Community Edition under the Redpanda BSL; code converts to Apache 2.0 after four years. | [Redpanda](https://docs.redpanda.com/current/get-started/licensing/overview/) |
-| Camunda | Camunda 7 Community Edition reached end of life in October 2025 with no further security patches. Camunda 8.6+ Self-Managed needs a license for production. | [Camunda 7](https://camunda.com/blog/2025/02/camunda-7-enterprise-end-of-life-extension/), [Camunda 8](https://camunda.com/blog/2024/04/licensing-update-camunda-8-self-managed/) |
-| MinIO | AGPLv3, but the upstream community repository was archived in April 2026 and is no longer maintained. Don't choose it for new designs; use Ceph or SeaweedFS. | [GitHub](https://github.com/minio/minio) |
-| MassTransit (.NET) | v9+ requires a commercial license (Massient); 8.x and earlier remain MIT. | [MassTransit](https://masstransit.massient.com/configuration/license) |
-| Azure Cache for Redis | Being retired in favor of Azure Managed Redis. | [Microsoft Learn](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq) |
-| Llama models | Custom license that the OSI says is not open source. | [OSI](https://opensource.org/blog/metas-llama-license-is-still-not-open-source) |
+| Redpanda | Community Edition under the Redpanda BSL; code converts to Apache 2.0 after four years. The current (26.x) docs cap the free Community Edition at **50 cores in total** across an organization's clusters; more needs a paid license. | [Redpanda](https://docs.redpanda.com/streaming/current/get-started/licensing/overview/) |
+| Camunda | Camunda 7 Community Edition reached end of life in October 2025 with no further security patches. Camunda 8.6+ Self-Managed needs an enterprise license for any production use. | [Camunda 7](https://camunda.com/blog/2025/02/camunda-7-enterprise-end-of-life-extension/), [Camunda 8](https://docs.camunda.io/docs/reference/licenses/) |
+| MinIO | AGPLv3, but the upstream community repository is archived and its README says it is no longer maintained; community images are frozen at a September 2025 release. Don't choose it for new designs; use Ceph or SeaweedFS. | [GitHub](https://github.com/minio/minio/blob/master/README.md) |
+| MassTransit (.NET) | v9+ requires a commercial license (Massient; free without support for organizations under $1M revenue). 8.x and earlier remain MIT, but **v8 support ends 2026-12-31**. | [Massient license](https://massient.com/license), [MassTransit](https://masstransit.massient.com/configuration/license) |
+| Azure Cache for Redis | Being retired in favor of Azure Managed Redis. Enterprise and Enterprise Flash tiers retire **2027-03-31** (no new caches since 2026-04-01); Basic, Standard, and Premium retire **2028-09-30**. | [Microsoft Learn](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq) |
+| Llama models | Custom license that the OSI says is not open source, across Llama 2, 3.x, and 4. | [OSI](https://opensource.org/blog/metas-llama-license-is-still-not-open-source) |

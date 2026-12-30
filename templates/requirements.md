@@ -29,7 +29,9 @@
 - **Language / runtime preference:** <found in repo | user-stated | open — no preference, recommend one>
 - **Cloud / hosting preference:** <found in repo | user-stated | open — no preference, recommend one>
 - **Systems to integrate with:** …
-- **System map:** <link to agentatlas.yaml or SYSTEM.md if present>
+- **System map:** <connected tool, query/date, node IDs and findings; or local map path; note limits>
+- **Organization tooling / existing licenses:** …
+- **Team defaults:** <source and effective preferences; hard policies recorded as C-n above> | none
 
 ## 7. Scale Profile
 ```

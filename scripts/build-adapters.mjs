@@ -84,7 +84,7 @@ function build(name, out) {
   }
   cpSync(join(ROOT, 'templates'), join(out, t.root, 'templates'), { recursive: true });
   written.push(`${t.root}/templates/`);
-  copyMd('rules/core-rules.md');
+  for (const rule of ['core-rules.md', 'team-defaults.md', 'discovery.md']) copyMd(`rules/${rule}`);
 
   // Always-available rules file.
   const rules = port(readFileSync(join(ROOT, 'rules/core-rules.md'), 'utf8'), t);

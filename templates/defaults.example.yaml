@@ -1,0 +1,13 @@
+# Copy to .draftsman/defaults.yaml in your project; edit to suit your team.
+# All fields optional except schema_version. Empty lists mean no restriction.
+schema_version: 1
+preferences:
+  language: C#
+  cloud: Azure
+  domain: insurance
+policy:
+  approved_languages: [C#, Python]
+  approved_clouds: [Azure]
+  banned_technologies: [ExampleUnapprovedProduct]
+  banned_licenses: [AGPL-3.0-only, AGPL-3.0-or-later]
+existing_licenses: [Power BI Pro]

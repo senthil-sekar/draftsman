@@ -13,6 +13,8 @@ Paths to the design, the requirements (or none, in external mode), the ADRs, and
 
 **Evolve mode** (`draftsman.json` `mode: "evolve"`): components with Status `Existing` are the accepted baseline from `current-state.md`. Don't report them as orphans, but count their cost in the budget, and report Drift if the design silently changes one without a decision.
 
+**External mode:** use the supplied provisional requirements, profile, and budget, or derive them from the document when missing. Distinguish stated facts from assumptions. Do not flag absent Draftsman artifacts or IDs as drift; assess whether a component has any substantive requirement. Label all findings and verdict provisional.
+
 ## Checks, in order
 
 1. **Components → requirements.** Any component with no requirement ID, or with IDs that don't exist, is an **Over** finding (orphan).
@@ -22,7 +24,8 @@ Paths to the design, the requirements (or none, in external mode), the ADRs, and
 5. **Baseline floor.** Every floor item for the tier, for each dimension score, and for each capability the design includes (analytical store, LLM or ML model), plus the domain pack's floor additions when `draftsman.json` has a `domain` (for insurance, `${CLAUDE_PLUGIN_ROOT}/skills/domain-insurance/references/compliance-floor.md`). Missing → **Under**. Severity High for security, data integrity, regulatory, and recovery items; Medium otherwise.
 6. **Spikes.** Each dimension scored 3 needs a matching mechanism. Missing → **Under**, High.
 7. **Drift.** Technology or behavior that contradicts a locked requirement, a constraint, or an accepted ADR → **Drift**, High.
-8. **Diagram consistency.** Nodes in diagrams that aren't in the components table, and vice versa → **Drift**, Low.
+8. **Policy and contract checks.** Check new or changed selections against the supplied applicable team policy and topology/contract evidence. Mark evidenced conflicts and missing confirmed consumer handling as High Drift; mark uncertain scope as an open item, not a proven violation. Do not claim to have queried connected tools yourself.
+9. **Diagram consistency.** Nodes in diagrams that aren't in the components table, and vice versa → **Drift**, Low.
 
 ## Verdict
 

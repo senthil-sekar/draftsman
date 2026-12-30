@@ -12,14 +12,16 @@ Thanks for helping make agent-generated designs better.
 
 ```bash
 npm run validate
+npm run test:smoke
 npm run build:adapters
 claude plugin validate . --strict   # if you have Claude Code installed
-npm run eval:quick                  # if you changed a skill, agent, rule, or reference
+npm run eval:codex -- --suite offline # if you use Codex/ChatGPT
+npm run eval:quick                  # alternative for Claude users
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm run validate`, the adapter build, and `claude plugin validate . --strict` on every pull request. It doesn't run evals, which need an API key and cost money.
+CI (`.github/workflows/ci.yml`) runs `npm run validate`, offline smoke tests, the adapter build, and `claude plugin validate . --strict` on every pull request. It doesn't run live evals, which require model authentication and consume usage.
 
-Then try your change with `claude --plugin-dir .` on a real idea, and describe what you tested in the PR. If your change affects sizing, run the full `npm run eval` and include the scores.
+Then try your change with your supported agent on a real idea and describe what you tested in the PR. If your change affects sizing, run the applicable full suite and include scores, skipped host-specific checks, model and run counts.
 
 ## Adding a domain pack
 

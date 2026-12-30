@@ -21,6 +21,18 @@ for (const f of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json'
   } catch (e) { err(`${f}: ${e.message}`); }
 }
 
+// Release version must agree across package and both plugin manifests.
+try {
+  const p = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  const plugin = JSON.parse(readFileSync(join(ROOT, '.claude-plugin/plugin.json'), 'utf8'));
+  const market = JSON.parse(readFileSync(join(ROOT, '.claude-plugin/marketplace.json'), 'utf8'));
+  const entry = market.plugins.find(item => item.name === plugin.name);
+  const semver = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+  if (!semver.test(p.version ?? '') || p.version !== plugin.version || entry?.version !== p.version) {
+    err('Release versions must match in package.json, plugin.json and marketplace.json');
+  }
+} catch (e) { err('Release version check: ' + e.message); }
+
 // 2. Skills
 const skills = loadSkills();
 const skillNames = new Set();

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0-rc.1 — 2026-12-29
+
+- Optional team defaults with recorded policy constraints, license reuse, conflict handling, and adapter support.
+- Connected AgentAtlas discovery in the parent workflow, including service and contract impact queries, proposed topology validation, and local-map fallback.
+- External review explicitly takes precedence over unrelated sessions, uses provisional findings, and does not mutate session state.
+- New regression cases for survey-only evolve, external over-engineering, team policy, and the first clarification turn. Codex runner for these four cases and seven older offline cases using the existing ChatGPT login. All eleven offline cases passed one live Codex run each (50/50 applicable graders, seven Claude-specific checks skipped). Structural and offline smoke checks pass, including direct AgentAtlas MCP calls. The live-research case and end-to-end IDE integration remain release-candidate limitations.
+
+- Release version consistency validation and an offline runner-plumbing regression test.
+
 ## 0.4.1 — 2026-10-15
 
 Fixes found by the 3-run evals.

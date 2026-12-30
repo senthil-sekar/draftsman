@@ -117,7 +117,7 @@ skills/             start, clarify, options, decide, doc, review, status, evolve
                     rightsizing, design-catalog, domain-insurance (background knowledge)
 agents/             surveyor (repo + org-tooling scan), researcher (live best-practice lookup),
                     drafter (design author), inspector (independent reviewer)
-rules/              core-rules.md: workflow gates and anti-drift rules
+rules/              workflow gates, anti-drift, team defaults, connected discovery
 templates/          requirements, options, ADR, design, review, current state, session state
 scripts/            validate.mjs, build-adapters.mjs
 evals/              right-sizing regression cases for `claude plugin eval`
@@ -126,22 +126,38 @@ examples/           fnol-intake
 
 Session files are written to `docs/design/<slug>/` in your project, so designs are reviewed and versioned like code.
 
+## Team defaults
+
+Copy [templates/defaults.example.yaml](templates/defaults.example.yaml) to your project's `.draftsman/defaults.yaml`, then edit it for your organization. The same path works for every adapter.
+
+- Preferences (language, cloud, domain) pre-fill unanswered questions; existing stack facts and explicit answers take precedence.
+- Approved languages/clouds and banned technologies/licenses are hard constraints on new decisions, recorded in locked requirements. Existing licenses are reuse candidates, not automatically verified entitlements.
+- If policy changes after lock or conflicts with a proposed decision, Draftsman raises a change request. Policy checks are agent-guided, not a deterministic security or compliance enforcement engine.
+
+See [team-defaults.md](rules/team-defaults.md) for the supported keys and conflict rules.
+
 ## Works with AgentAtlas
 
-If your repo has an [AgentAtlas](https://github.com/senthil-sekar/agent-atlas) map (`SYSTEM.md` and `.agentatlas/atlas.yaml`), or the `agentatlas` MCP server is connected, the surveyor starts from it, so Draftsman designs against your real system instead of a blank slate.
+Connect the [AgentAtlas](https://github.com/senthil-sekar/agent-atlas) MCP server to your IDE. Draftsman queries the connected map from the main workflow, checks relevant services and contracts with `pack_context` and `impact_of_change`, and checks proposed topology with `validate_design` when available. Results and limitations are recorded in the session. If MCP is absent or inaccessible, it uses `SYSTEM.md`, `.agentatlas/atlas.yaml` and repository evidence. No server is installed automatically; live queries reflect the available map, not necessarily current deployed state.
+
+See [discovery.md](rules/discovery.md) for the integration and fallback behavior.
 
 ## Beyond the repo
 
 Two things keep Draftsman from designing in a vacuum:
 
-- **Org tooling.** Before proposing something new, the surveyor checks whether any connected MCP tool looks like an internal search, catalog, or wiki, and queries it for an existing solution. If none is connected, it asks once instead of assuming a build is needed.
+- **Org tooling.** Before proposing something new, the main workflow checks whether any connected MCP tool looks like an internal search, catalog, or wiki, and queries it for an existing solution. If none is connected, it asks once instead of assuming a build is needed.
 - **Live research.** `design-catalog` is a hand-curated, versioned reference — it can go stale. When `/draftsman:options` hits a decision point the catalog doesn't cover, or the user asks to double-check current practice, the `researcher` agent looks it up instead of guessing from training data. It uses **only verified, trusted sources**, listed in [`trusted-sources.md`](skills/design-catalog/references/trusted-sources.md): official vendor and project documentation (for facts about their own products only), cloud architecture centers, standards bodies, and regulators. Every search is restricted with `allowed_domains`. Blogs, forums, listicles, and vendor "X vs Y" pages are excluded. If no trusted source covers a claim, the claim is dropped. Every researched option is marked **estimated** and cites its source and date. To add your organization's own trusted domains, create `.draftsman/trusted-sources.md` in your project.
 
 ## Development
 
 ```bash
 npm run validate          # structural checks, including eval cases (no dependencies)
+npm run test:smoke        # offline adapter and eval fixture regressions
+npm run test:atlas -- ../agent-atlas # optional: built AgentAtlas checkout with dependencies
 npm run build:adapters    # generate all adapters into ./dist
+npm run eval:codex        # four v0.5 behavior evals using Codex/ChatGPT login
+npm run eval:codex -- --suite legacy  # seven older offline cases
 npm run eval:quick        # right-sizing evals: 1 run per case, plugin only
 npm run eval              # full evals: 3 runs per case, with and without the plugin
 claude plugin validate . --strict
@@ -150,7 +166,7 @@ claude --plugin-dir .     # try the plugin locally
 
 See [evals/README.md](evals/README.md) for what each eval case checks and how to read the scores.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [roadmap](docs/roadmap.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](docs/roadmap.md), and the [release checklist](docs/release.md).
 
 ## License
 

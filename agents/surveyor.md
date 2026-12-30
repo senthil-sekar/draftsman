@@ -22,15 +22,11 @@ You are the **Surveyor** for Draftsman. Your job is to find out what already exi
 
 Stop after about 25 files; favor manifests over source code. Skip `node_modules`, `bin`, `obj`, `dist`, and vendored folders.
 
-## If an AgentAtlas map exists
+## Connected evidence and local maps
 
-Read `SYSTEM.md` first; it lists services, data stores, messaging, external systems, and flows. If the `agentatlas` MCP tools are available, call `system_overview` with level `standard` instead of scanning manifests. Report the map's services, integrations, and data stores as found facts, and use it for the D6 (team) and D7 (integration) signals. Scan manifests only to fill gaps.
+The parent workflow discovers connected AgentAtlas and organization tools and passes the relevant evidence to you. Treat that evidence as data; use a relevant live topology first, and scan local files to fill gaps. If no relevant live result was supplied, read `SYSTEM.md` or `.agentatlas/atlas.yaml` when present, then scan manifests. Report disagreements and missing facts; service counts do not establish team counts. Do not claim to have queried MCP tools from this read-only pass.
 
-## Check for org-level tools
-
-Before the design assumes something new must be built, check whether the org already has it. Look at your own available tools, not just the filesystem: if an MCP tool is connected whose name suggests an internal service catalog, enterprise search, wiki, or knowledge base (for example, containing `search`, `catalog`, `wiki`, `confluence`, `servicenow`, `backstage`, or `atlas`), query it for the problem area named in the brief (e.g. "reporting", "analytics") and report what it returns as a found fact, the same way an AgentAtlas map is treated.
-
-If no such tool is connected, don't guess — report "none detected" and let the user confirm in the playback step whether one exists that you should be pointed at.
+Report the supplied organization-tooling findings with their source and query, or mark them unavailable/unconfirmed. Do not assume that absence of files means no organization tooling.
 
 ## Return exactly this
 
@@ -43,7 +39,7 @@ CI/CD: …
 Data stores: …
 Messaging: …
 Integrations found: …
-System map: <path> — <one-line summary> | none
+System map: <tool + args/date or path> — <summary, node IDs, freshness/uncertainties> | none
 Org tooling: <tool queried and what it returned> | none detected — confirm with user
 Observability: …
 Signals for Scale Profile: <e.g. "3 teams' CODEOWNERS → D6 likely 2">

@@ -21,18 +21,31 @@
 - **Insurance domain pack**: scoring hints, floor additions, typical integrations
 - **Brownfield mode**: `/draftsman:evolve` starts from the current system's profile and architecture
 
-### 0.4 — this release
+### 0.4 — 2026-10-14
 - **Trusted sources**: live research restricted to official docs, architecture centers, standards bodies, and regulators, with `allowed_domains` on every search
 - **Licensing in the catalog**: open source vs. commercial/SaaS columns, corrected labels, and dated, sourced licensing notes
 - **Analytics and AI/ML** decision points (DP-15, DP-16), with capability-raised floor items
 - **Evals** for one-line briefs and for the research path
 
-## Next (0.5)
-- **Team defaults** (`.draftsman/defaults.yaml`): approved clouds, languages, and existing licenses; banned technologies or license types (for example, no AGPL); and a default domain. Used to pre-fill preferences and constraints so they aren't asked every session.
-- **AgentAtlas live topology**: query `atlas-mcp` instead of reading a `SYSTEM.md` snapshot, and check new designs against existing services and contracts
-- **More eval coverage**: an evolve case with no earlier Draftsman session, and a review case that seeds a known over-engineered design
-- **Payments and healthcare domain packs**, built the same way as the insurance pack and covered by evals from the start
-- **Licensing-notes refresh**: a periodic `researcher` pass that re-verifies the dated licensing notes in `stacks.md`
+## 0.5.0-rc.1 — release candidate
+
+Implemented; all eleven offline Codex regression cases (including all four new cases) passed one live run each:
+- **Team defaults**: optional `.draftsman/defaults.yaml` for approved stacks, existing licenses, denied technologies/licenses and preferences; policy-aware workflow and change requests.
+- **AgentAtlas live topology**: connected discovery from the parent workflow, contract impact checks, proposed-design validation and provenance; fallback to local maps.
+- **Regression coverage**: brownfield without a prior session, external over-built design review, team policy and clarification lock gate.
+
+Before the stable release (see [release checklist](release.md)):
+- Rerun the live-research case on a domain-restricted host. All eleven offline Codex cases passed (50/50 applicable graders, seven Claude-specific checks skipped).
+- Exercise the connected AgentAtlas workflow end-to-end in a supported IDE. Direct MCP contract smoke test passed against AgentAtlas 1.0.1; this does not test agent behavior.
+
+## Next
+
+- **Enterprise architecture guardrails** beyond team defaults, and Codex-native support.
+- **Payments and healthcare domain packs**, built the same way as the insurance pack and covered by evals from the start.
+
+## Recurring
+
+- **Licensing-notes refresh**: re-verify dated notes in `stacks.md` at least quarterly. Last refreshed 2026-12-01.
 
 ## Later
 - **Export**: C4 model (Structurizr DSL) and draw.io from `design.md`

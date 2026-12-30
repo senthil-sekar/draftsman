@@ -8,7 +8,7 @@ argument-hint: "[slug] [topic to revisit]"
 
 Read `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`. Load the active session from `docs/design/<slug>/` (use the slug in `$ARGUMENTS`, or the most recently updated `draftsman.json`; if several are active, ask which).
 
-Use the `rightsizing` skill and load `scale-profile.md`.
+Use the `rightsizing` skill and load `scale-profile.md`. Read `${CLAUDE_PLUGIN_ROOT}/rules/team-defaults.md`; apply or reconcile team defaults before asking questions. Defaults never replace explicit answers or bypass the lock gate.
 
 **Domain packs.** If the brief belongs to a domain with a pack (see the `rightsizing` skill; for example, policies, claims, or premiums mean insurance), set `domain` in `draftsman.json` and load the pack before round 2. Use its scoring hints to choose questions, never to replace the user's answers.
 
@@ -18,7 +18,7 @@ Leave this command with functional requirements, non-functional requirements, co
 
 ## Question rounds
 
-Run up to **4 rounds**, each with **at most 5 questions**. Skip any question already answered by the brief or the survey; confirm those instead ("I found <language> and <IaC tool>. Is that the stack to build on?"). If the survey found nothing and the user states no preference, record "open" in `requirements.md` — don't default to any particular language or cloud provider.
+Run up to **4 rounds**, each with **at most 5 questions**. Skip any question already answered by the brief, team defaults or the survey; confirm those instead ("I found <language> and <IaC tool>. Is that the stack to build on?"). If the survey found nothing and the user states no preference, record "open" in `requirements.md` — don't default to any particular language or cloud provider.
 
 | Round | Focus | Covers |
 |---|---|---|

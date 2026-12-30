@@ -1,13 +1,16 @@
 {
   "name": "draftsman",
-  "version": "0.4.1",
+  "version": "0.5.0-rc.1",
   "private": true,
   "description": "Guided, right-sized system design for AI coding agents.",
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "test:smoke": "node scripts/smoke.mjs && node scripts/smoke-codex-runner.mjs",
+    "test:atlas": "node scripts/smoke-agentatlas.mjs",
     "build:adapters": "node scripts/build-adapters.mjs --target all --out dist",
+    "eval:codex": "node scripts/eval-codex.mjs",
     "eval": "claude plugin eval . --scaffold --allow-tools Write Edit WebSearch WebFetch --disallow-tools AskUserQuestion --no-publish",
     "eval:quick": "claude plugin eval . --scaffold --allow-tools Write Edit WebSearch WebFetch --disallow-tools AskUserQuestion --no-publish --runs 1 --ablation none"
   },

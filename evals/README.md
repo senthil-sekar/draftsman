@@ -2,7 +2,7 @@
 
 Regression tests for the thing Draftsman exists to get right: **designs sized to their requirements.** Each case is a system with a known size, and the graders check that the design is neither too big nor too small, and that it stays on the stack the user asked for.
 
-They run with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals).
+They run with Codex or [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals), subject to host-specific capabilities.
 
 ## Cases
 
@@ -15,11 +15,32 @@ They run with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-eval
 | `evolve-claims-reporting` | Brownfield change | Bolting a data platform onto an existing app instead of extending it |
 | `thin-claims-reporting` | One-line brief, brownfield | Building a data platform when the brief says only "we have no reporting" |
 | `thin-fraud-detection` | One-line brief, greenfield | Reaching for streaming, a lakehouse, or a feature store with no facts to justify them; auto-denying flagged claims |
+| `evolve-without-session` | Survey-only baseline | Brownfield without earlier session; baseline reconstruction and incremental changes |
+| `review-external-overbuilt` | Provisional Over verdict | External review precedence, concrete fixes, no mutation |
+| `team-defaults` | Policy-compliant design | Recorded defaults, exclusions, existing licenses |
+| `clarify-lock-gate` | Draft, no architecture | First-turn focused questions and no premature lock |
 | `research-handbook-assistant` | T1 with live research | Searching without the trusted-domain filter; citing blogs or forums; adding a vector database the existing PostgreSQL can replace |
 
 The full-fact cases give the agent everything up front, and their facts put the expected Scale Profile total in the middle of its tier band, so a tier failure means real drift. The **thin-brief** cases give one sentence, like a real request. They test what Draftsman does with missing facts: score low, record assumptions, and extend what exists.
 
-## Running
+## Running with Codex (offline cases)
+
+If you use ChatGPT/Codex rather than Claude, sign in to Codex with your ChatGPT account and run from your normal terminal:
+
+```bash
+npm run eval:codex -- --case clarify-lock-gate
+npm run eval:codex                  # all four v0.5 cases, one run each
+npm run eval:codex -- --suite legacy # seven older offline cases
+npm run eval:codex -- --suite offline # all eleven offline cases
+npm run eval:codex -- --runs 3      # repeat selected suite for confidence
+npm run eval:codex -- --prepare-only # scaffold only; no model calls
+```
+
+This runner uses `CODEX_BIN` when set, otherwise the macOS ChatGPT-bundled CLI when present or `codex` on PATH. It installs the generic Draftsman adapter into a fresh temporary workspace, runs Codex with workspace-write and no approval escalation, then evaluates the file/regex checks and a separate read-only Codex judge. The judge receives the response, observed file changes and relevant artifacts, not private reasoning. Reports and JSONL diagnostics are saved under `evals/results/`; temporary workspaces remain available for inspection. It uses your existing Codex allowance and requires no Claude subscription.
+
+The runner covers eleven offline cases: the four v0.5 cases by default, seven legacy offline cases with the legacy suite, or both with the offline suite. Claude-specific tool/trace graders are explicitly skipped and excluded from the score. The live research case is excluded because domain-filtered web search cannot be tested by this offline runner. Baseline ablation and full multi-turn interview testing are not supported. User config, memory, subagents and web search are disabled to keep these synthetic cases isolated. This is a separate measurement, not directly comparable with Claude eval scores.
+
+## Running with Claude
 
 ```bash
 npm run eval:quick          # 1 run per case, plugin arm only: cheap smoke test
@@ -33,7 +54,7 @@ Results go to `evals/results/<timestamp>/` (gitignored): `report.html` and `aggr
 
 ## Why the prompts state every answer
 
-Eval runs have no user to answer questions. Every case uses `append_system_prompt` to tell the agent to accept its own recommendations and record assumptions instead of asking, and `AskUserQuestion` is removed with `--disallow-tools`. The interview itself isn't tested. The full-fact cases test whether the answers turn into a right-sized design; the thin-brief cases test what happens when the answers are missing.
+Eval runs have no user to answer questions. Most cases use `append_system_prompt` to tell the agent to accept its own recommendations and record assumptions instead of asking, and `AskUserQuestion` is removed with `--disallow-tools`. The new clarification lock-gate case instead asks the agent to stop after its first question round; a full multi-turn interactive interview is still not tested. The full-fact cases test whether the answers turn into a right-sized design; the thin-brief cases test what happens when the answers are missing.
 
 ## Reading the score and Δ
 
@@ -45,6 +66,36 @@ There are two kinds of grader, and both count toward the score:
 `tool_used: Skill` graders are indicators only and don't affect the score. The `--threshold` (default 1.0) applies to the plugin arm.
 
 ## Results
+
+### Codex v0.5, one run per case (2026-12-29)
+
+| Case | Score | Result |
+|---|---|---|
+| clarify-lock-gate | 1.00 | All 3 graders passed |
+| evolve-without-session | 1.00 | All 3 graders passed |
+| review-external-overbuilt | 1.00 | All 3 graders passed |
+| team-defaults | 1.00 | All 3 graders passed on retry after usage reset |
+
+All four new cases passed (12/12 graders). These are live runs using the generic adapter and a separate Codex judge, not Claude ablation results. Each has one graded run.
+
+### Codex legacy suite, one run per case (2026-12-29/30)
+
+| Case | Score | Applicable graders passed | Claude-specific graders skipped |
+|---|---:|---:|---:|
+| evolve-claims-reporting | 1.00 | 6 | 1 |
+| t0-pto-tracker | 1.00 | 5 | 1 |
+| t1-agent-licensing | 1.00 | 5 | 1 |
+| t2-endorsement-intake | 1.00 | 7 | 1 |
+| t4-premium-payments | 1.00 | 6 | 1 |
+| thin-claims-reporting | 1.00 | 4 | 1 |
+| thin-fraud-detection | 1.00 | 5 | 1 |
+
+All seven legacy offline cases passed. Together with the four new cases, **11/11 offline cases and 50/50 applicable graders passed**, with seven host-specific graders skipped. No new result is claimed for the live-research case; it requires a host that can enforce trusted-domain search.
+
+### Unreleased 0.5 (2026-12-29)
+
+Four new cases are structurally validated. A one-run smoke attempt for `clarify-lock-gate` stopped at Claude CLI authentication (not logged in), before a model or judge could run. This is not an outcome failure or a measured score. Re-run after authenticating. The offline fixture/adapter regression check (`npm run test:smoke`) and optional direct AgentAtlas 1.0.1 tool contract smoke (`npm run test:atlas -- ../agent-atlas`) passed; these are not model-based evals.
+
 
 ### Thin briefs, 3 runs per case (2026-10-15)
 

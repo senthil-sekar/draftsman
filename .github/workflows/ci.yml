@@ -26,6 +26,9 @@ jobs:
       - name: Structural checks (skills, agents, cross-references, eval cases)
         run: npm run validate
 
+      - name: Offline regression checks (adapter preservation and eval fixtures)
+        run: npm run test:smoke
+
       - name: Build Cursor, Copilot, and generic adapters
         run: npm run build:adapters
 

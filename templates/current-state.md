@@ -21,7 +21,10 @@ Total __ → T_ <name>
 |---|---|
 | … | … |
 
-## 4. Constraints and known debt
+## 4. Topology and contract evidence
+<Source/tool + arguments and date, node IDs, affected contracts/consumers, uncertainties; or unavailable.>
+
+## 5. Constraints and known debt
 | ID | Item | Impact on the change |
 |---|---|---|
 | CS-1 | … | … |

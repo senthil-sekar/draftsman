@@ -18,9 +18,9 @@ First read `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md` and follow it for the who
 
 ## Steps
 
-1. **Find the baseline**, in this order:
+1. **Find the baseline.** Read `${CLAUDE_PLUGIN_ROOT}/rules/team-defaults.md` and `${CLAUDE_PLUGIN_ROOT}/rules/discovery.md`; load defaults and query connected evidence in the parent context. Use this evidence with the baseline, in this order:
    1. An existing session in `docs/design/*/draftsman.json` for this system, preferably with `phase` `designed` or `reviewed`.
-   2. Otherwise, the system itself: delegate to the `surveyor` agent (it reads AgentAtlas maps and manifests).
+   2. Otherwise, the system itself: delegate to the `surveyor` agent with the connected evidence (it reads local maps and manifests to fill gaps).
    3. If there is no existing system, this is not a change. Point to `/draftsman:start` and stop.
 2. **Capture the brief.** If no description was provided, ask for one in a few sentences.
 3. **Create the change session.** Choose a kebab-case `slug` for the change (not the system) and confirm it in one line. Create `docs/design/<slug>/` and copy `${CLAUDE_PLUGIN_ROOT}/templates/draftsman.json`. Set:
@@ -30,8 +30,9 @@ First read `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md` and follow it for the who
 4. **Write `current-state.md`** from `${CLAUDE_PLUGIN_ROOT}/templates/current-state.md`:
    - **From a session:** copy the profile and the components with their costs from its `draftsman.json` and `design.md`.
    - **From a survey:** list the components found, estimate each one's cost with `complexity-budget.md` from the `rightsizing` skill, and score an as-is profile, marking every inferred score as an assumption. Confirm the as-is profile with the user in one round of at most 5 questions.
+   - Reconcile the baseline with relevant connected evidence, recording discrepancies, current map source and unknowns without silently changing accepted decisions.
    - Record constraints and debt that limit the change ("single PostgreSQL instance, no read replica").
-5. **Write `requirements.md`** with only the change's requirements, constraints, and assumptions. In **Existing context**, point to `current-state.md`. The language/runtime and cloud preference default to the existing stack unless the user says otherwise.
+5. **Write `requirements.md`** with only the change's requirements, constraints, and assumptions. In **Existing context**, point to `current-state.md`. The language/runtime and cloud preference default to the existing stack unless the user says otherwise; apply team defaults and hard policy without changing existing facts.
 6. **Re-score from the baseline.** Continue with the `/draftsman:clarify` workflow (read `${CLAUDE_PLUGIN_ROOT}/skills/clarify/SKILL.md`), with these differences:
    - Start from the baseline scores and ask only about dimensions the change could move.
    - Record each moved score as a delta in `requirements.md`: `D2 1 → 2: two years of reporting history`. Unmoved dimensions keep their baseline score.
